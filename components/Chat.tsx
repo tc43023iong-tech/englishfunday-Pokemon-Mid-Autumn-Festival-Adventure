@@ -39,10 +39,26 @@ const Chat: React.FC = () => {
     },
     {
       role: 'ai',
+      sender: 'Togepi',
+      avatar: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/175.png',
+      text: "Don't forget the fun activities! We enjoy a big family reunion dinner (團圓飯) and appreciate the full moon (賞月) together.",
+      translation: "不要忘記有趣的活動！我們一起享受豐盛的家庭團圓飯，並一起賞月。",
+      color: 'text-yellow-500'
+    },
+    {
+      role: 'ai',
+      sender: 'Mew',
+      avatar: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/151.png',
+      text: "We also have many seasonal fruits! We eat sweet pomelo (柚子), starfruit (楊桃), and even taro (芋頭)!",
+      translation: "我們還有很多時令水果！我們吃甜甜的柚子、楊桃，甚至還有芋頭！",
+      color: 'text-purple-400'
+    },
+    {
+      role: 'ai',
       sender: 'Snorlax',
       avatar: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/143.png',
-      text: "Mmm... Mooncakes! My favorite part of the celebration is the food! Families sit together to eat round mooncakes.",
-      translation: "嗯……月餅！慶祝活動中我最喜歡的部分就是食物！家人們坐在一起吃圓圓的月餅。",
+      text: "Mmm... Mooncakes! My favorite part is the food! Families sit together to eat round mooncakes and play with lanterns (玩燈籠).",
+      translation: "嗯……月餅！我最喜歡的部分就是食物！家人們坐在一起吃圓圓的月餅，還玩燈籠。",
       color: 'text-slate-600'
     }
   ]);
@@ -104,6 +120,7 @@ const Chat: React.FC = () => {
               <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" className="w-8 h-8 rounded-full border-2 border-white bg-white" />
               <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/35.png" className="w-8 h-8 rounded-full border-2 border-white bg-white" />
               <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/143.png" className="w-8 h-8 rounded-full border-2 border-white bg-white" />
+              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/175.png" className="w-8 h-8 rounded-full border-2 border-white bg-white" />
            </div>
            <span className="text-xs font-black text-amber-800 uppercase tracking-widest bg-amber-200/50 px-3 py-1 rounded-full ml-2">Moonlight Chat Group</span>
         </div>
