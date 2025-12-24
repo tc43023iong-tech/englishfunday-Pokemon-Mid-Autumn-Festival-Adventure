@@ -20,6 +20,7 @@ export interface Riddle {
   question: string;
   questionCn: string;
   options: string[];
+  optionsCn: string[];
   answer: string;
   hint: string;
 }

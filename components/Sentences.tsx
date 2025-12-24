@@ -7,14 +7,19 @@ const Sentences: React.FC = () => {
   const [shuffledWords, setShuffledWords] = useState<string[]>([]);
   const [userWords, setUserWords] = useState<string[]>([]);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
+  const [isFinished, setIsFinished] = useState(false);
 
   const currentSentence = MID_AUTUMN_SENTENCES[currentIdx];
 
-  useEffect(() => {
-    setShuffledWords([...currentSentence.words].sort(() => Math.random() - 0.5));
+  const initLevel = (idx: number) => {
+    setShuffledWords([...MID_AUTUMN_SENTENCES[idx].words].sort(() => Math.random() - 0.5));
     setUserWords([]);
     setIsCorrect(null);
-  }, [currentIdx, currentSentence.words]);
+  };
+
+  useEffect(() => {
+    initLevel(currentIdx);
+  }, [currentIdx]);
 
   const handleWordClick = (word: string, index: number, isFromShuffled: boolean) => {
     if (isFromShuffled) {
@@ -27,7 +32,6 @@ const Sentences: React.FC = () => {
   };
 
   const checkSentence = () => {
-    // Join logic to handle punctuation spacing
     const built = userWords.join(' ').replace(/\s+([.!?;])/g, '$1');
     const isMatched = built === currentSentence.full;
     
@@ -35,10 +39,19 @@ const Sentences: React.FC = () => {
     if (isMatched) {
       if (currentIdx < MID_AUTUMN_SENTENCES.length - 1) {
         setTimeout(() => setCurrentIdx(i => i + 1), 2000);
+      } else {
+        // Last sentence completed
+        setTimeout(() => setIsFinished(true), 2000);
       }
     } else {
       setTimeout(() => setIsCorrect(null), 1500);
     }
+  };
+
+  const restartGame = () => {
+    setCurrentIdx(0);
+    setIsFinished(false);
+    initLevel(0);
   };
 
   return (
@@ -110,7 +123,7 @@ const Sentences: React.FC = () => {
         
         <button 
           onClick={checkSentence}
-          disabled={shuffledWords.length > 0}
+          disabled={shuffledWords.length > 0 || isCorrect === true}
           className={`px-12 py-5 rounded-[2rem] font-black text-2xl transition-all shadow-xl ${
             shuffledWords.length === 0 
             ? 'bg-green-400 text-white hover:scale-105 animate-bounce border-b-[8px] border-green-600 active:border-b-0 active:translate-y-2' 
@@ -122,7 +135,7 @@ const Sentences: React.FC = () => {
       </div>
 
       {/* Feedback Overlay */}
-      {isCorrect === true && (
+      {isCorrect === true && !isFinished && (
         <div className="fixed inset-0 flex items-center justify-center bg-white/80 z-[100] backdrop-blur-md animate-in fade-in duration-500">
           <div className="bg-white p-16 rounded-[4rem] border-[12px] border-amber-400 shadow-[0_40px_80px_rgba(0,0,0,0.2)] flex flex-col items-center max-w-md scale-up-center">
             <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/35.png" className="w-48 h-48 animate-bounce" alt="Clefairy Success" />
@@ -139,6 +152,28 @@ const Sentences: React.FC = () => {
         <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[101]">
           <div className="bg-[#ff7f50] text-white px-10 py-5 rounded-full font-black text-2xl shadow-2xl border-b-8 border-[#d2691e] animate-shake">
             Try again! Pika! 🍀
+          </div>
+        </div>
+      )}
+
+      {/* Final Success Modal / "Exit" button equivalent */}
+      {isFinished && (
+        <div className="fixed inset-0 flex items-center justify-center bg-amber-900/40 z-[110] backdrop-blur-lg animate-in fade-in duration-500">
+          <div className="bg-white p-12 rounded-[4rem] border-8 border-yellow-400 shadow-2xl text-center max-w-sm scale-up-center">
+            <div className="relative inline-block mb-6">
+              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/143.png" className="w-48 h-48 mx-auto animate-bounce" alt="Snorlax Winner" />
+              <div className="absolute -top-4 -right-4 text-5xl">🎉</div>
+            </div>
+            <h2 className="text-4xl font-black text-amber-800 mb-2 uppercase italic tracking-tighter">Mission Clear!</h2>
+            <p className="text-amber-500 font-bold mb-10">You've mastered all the Mid-Autumn sentences!</p>
+            <div className="flex flex-col gap-4">
+              <button 
+                onClick={restartGame} 
+                className="w-full bg-[#ff7f50] text-white py-4 rounded-3xl text-2xl font-black border-b-8 border-[#d2691e] active:border-b-0 active:translate-y-2 hover:scale-105 transition-all shadow-lg uppercase"
+              >
+                Play Again
+              </button>
+            </div>
           </div>
         </div>
       )}

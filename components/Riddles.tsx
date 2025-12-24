@@ -125,7 +125,9 @@ const Riddles: React.FC = () => {
             >
               <span className="flex items-center justify-center gap-4">
                  <span className="w-8 h-8 rounded-full bg-amber-50 text-amber-400 text-sm flex items-center justify-center border border-amber-100">{String.fromCharCode(65 + i)}</span>
-                 {option}
+                 <span>
+                  {option} <span className="text-lg opacity-60">({riddle.optionsCn[i]})</span>
+                 </span>
               </span>
             </button>
           ))}
